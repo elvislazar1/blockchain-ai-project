@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ro">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#102923">
+    <title>Verifică o felicitare · Atelierul Moșului</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script type="module" src="/app.js"></script>
+</head>
+<body>
+    <header class="topbar">
+        <div class="page-width topbar-inner">
+            <div class="wordmark"><span class="brand-mark" aria-hidden="true">✦</span> Atelierul Moșului</div>
+            <div class="network">Registru <span>Ethereum</span></div>
+        </div>
+    </header>
+
+    <main class="page-width">
+        <section class="intro" aria-labelledby="page-title">
+            <h1 id="page-title">Verifică o felicitare<span>.</span></h1>
+            <p>Alege un fișier ca să vezi dacă apare în registrul blockchain și ce cont l-a publicat.</p>
+        </section>
+
+        <div class="workspace">
+            <section class="panel upload-panel" aria-labelledby="upload-title">
+                <h2 id="upload-title">Alege un fișier</h2>
+                <div id="dropzone" class="dropzone">
+                    <span class="file-icon" aria-hidden="true"></span>
+                    <button id="pick" class="primary" type="button">Alege felicitarea</button>
+                    <span class="drop-note">sau trage aici un PNG, JPG ori WebP</span>
+                    <input id="file" type="file" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp" hidden>
+                </div>
+                <div class="samples" aria-label="Felicitări de test">
+                    <span>Încearcă un exemplu</span>
+                    <div class="sample-buttons">
+                        <button class="sample" type="button" data-year="2026" aria-pressed="false">Original · 2026</button>
+                        <button class="sample" type="button" data-year="2027" aria-pressed="false">Copie · 2027</button>
+                    </div>
+                </div>
+            </section>
+
+            <figure class="panel preview-panel">
+                <div class="picture">
+                    <img id="preview" src="/demo/2026.png" alt="Felicitarea Atelierului Moșului, ediția 2026" width="1536" height="1024">
+                    <p id="preview-error" hidden>Previzualizarea imaginii este indisponibilă.</p>
+                </div>
+                <figcaption id="file-caption">Felicitarea Atelierului · 2026</figcaption>
+            </figure>
+        </div>
+
+        <section class="panel result-panel" aria-labelledby="result-title">
+            <div>
+                <h2 id="result-title">Rezultatul verificării</h2>
+                <p id="status" class="status" role="status" data-state="waiting">Alege o felicitare pentru a începe.</p>
+            </div>
+            <div id="result-data" hidden>
+                <div class="fingerprint">
+                    <span>Amprentă SHA-256</span>
+                    <code id="digest"></code>
+                </div>
+                <ul id="publications" aria-label="Conturi care au publicat această amprentă"></ul>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

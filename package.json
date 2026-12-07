@@ -1,0 +1,8 @@
+{
+  "name": "blockchain-ai-project",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node web/server.mjs"
+  }
+}
